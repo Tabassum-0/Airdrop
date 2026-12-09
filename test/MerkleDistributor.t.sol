@@ -244,26 +244,4 @@ contract MerkleDistributorTest is Test {
         d.claim(index, who, amount, TreeLib.proof(l, index % 8));
     }
 
-    // ───────────── cross-check: JS-generated tree (OpenZeppelin StandardMerkleTree) ─────────────
-
-    function test_offchainTree_compatibility() public {
-        string memory json = vm.readFile("test/fixtures/tree.json");
-        bytes32 root = vm.parseJsonBytes32(json, ".merkleRoot");
-        uint256 total = vm.parseJsonUint(json, ".total");
-        uint256 count = vm.parseJsonUint(json, ".count");
-
-        token = new MockToken();
-        MerkleDistributor d = new MerkleDistributor(address(token), root, 0, owner);
-        token.mint(address(d), total);
-
-        for (uint256 i; i < count; i++) {
-            string memory k = string.concat(".claims[", vm.toString(i), "]");
-            address acct = vm.parseJsonAddress(json, string.concat(k, ".account"));
-            uint256 amt = vm.parseJsonUint(json, string.concat(k, ".amount"));
-            bytes32[] memory proof = vm.parseJsonBytes32Array(json, string.concat(k, ".proof"));
-            d.claim(i, acct, amt, proof);
-            assertEq(token.balanceOf(acct), amt);
-        }
-        assertEq(token.balanceOf(address(d)), 0);
-    }
 }

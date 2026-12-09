@@ -5,14 +5,7 @@ import {Script, console} from "forge-std/Script.sol";
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import {MerkleDistributor} from "../src/MerkleDistributor.sol";
 
-/// forge script script/Deploy.s.sol --rpc-url $RPC --broadcast --verify
-///
-/// Env:
-///   TOKEN      ERC20 to distribute
-///   TREE_JSON  path to generate-merkle.js output (default: test/fixtures/tree.json)
-///   END_TIME   unix ts when claims close (0 = never)
-///   OWNER      address allowed to sweep leftovers (default: deployer)
-///   FUND       "true" to transfer `total` from the deployer to the distributor after deploy
+
 contract Deploy is Script {
     function run() external returns (MerkleDistributor d) {
         address token = vm.envAddress("TOKEN");
